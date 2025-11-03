@@ -1,0 +1,32 @@
+version: '3'
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: TestDB
+    ports:
+      - "5438:5432" # 5432 база
+    volumes:
+      - postgres_data:/var/lib/postgresql/postgresql/data
+    networks:
+      - grafana_monitoring_system
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    ports:
+      - "8754:8080"
+    networks:
+      - grafana_monitoring_system
+
+volumes:
+  postgres_data:
+
+networks:
+  grafana_monitoring_system:
+    external: true  # необходимо для того, что бы подключаться к уже существующей сети, а не создавать новую
+
+
